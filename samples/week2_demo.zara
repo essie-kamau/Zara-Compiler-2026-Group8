@@ -1,0 +1,31 @@
+// Sample Zara program for lexer testing (Week 2)
+
+Integer x = 10;
+Float y = 3.14;
+String name = "Zara";
+Array arr = [1, 2, 3];
+Stack stk;
+
+function add(Integer a, Integer b) -> Integer {
+    Integer result = a + b;   // arithmetic
+    if (result > 5) {
+        return result;
+    } else {
+        return 0;
+    }
+}
+
+for (Integer i = 0; i > -1; i = i + 1) {
+    print(i);
+}
+
+do {
+    x = x - 1;
+} while (x > 0);
+
+class Animal {
+    String species;
+    method speak() {
+        print("...");
+    }
+}

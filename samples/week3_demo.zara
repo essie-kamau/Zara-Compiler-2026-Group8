@@ -1,0 +1,28 @@
+// Sample Zara program for parser testing (Week 3)
+
+Integer x = 10;
+Float y = 3.14;
+
+function add(Integer a, Integer b) -> Integer {
+    Integer result = a + b;
+    if (result > 5) {
+        return result;
+    } else {
+        return 0;
+    }
+}
+
+for (Integer i = 0; i > -1; i = i + 1) {
+    print(i);
+}
+
+do {
+    x = x - 1;
+} while (x > 0);
+
+class Animal {
+    String species;
+    method speak() {
+        print("...");
+    }
+}
