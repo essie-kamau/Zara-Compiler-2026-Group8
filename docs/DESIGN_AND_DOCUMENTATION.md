@@ -71,7 +71,7 @@ Unified diagnostics across lexical (positioned messages, continue at next line),
 ## 4. Build and Run
 
 ```bash
-g++ -std=c++11 -Iinclude src/main.cpp src/lexer.cpp src/symbol_table.cpp src/parser.cpp src/bottomup_parser.cpp src/semantic.cpp src/sdt.cpp src/tac.cpp src/optimizer.cpp src/oop.cpp src/codegen.cpp src/error_handler.cpp -o zara_compiler.exe
+g++ -std=c++11 -Iinclude src/main.cpp src/lexer.cpp src/symbol_table.cpp src/parser.cpp src/bottomup_parser.cpp src/semantic.cpp src/sdt.cpp src/tac.cpp src/optimizer.cpp src/oop.cpp src/codegen.cpp src/error_handler.cpp src/interpreter.cpp -o zara_compiler.exe
 ./zara_compiler.exe examples/week03_topdown.zara
 ./zara_compiler.exe examples/week06_sdt.zara --sdt
 ./zara_compiler.exe examples/week07_tac.zara --tac
@@ -79,6 +79,7 @@ g++ -std=c++11 -Iinclude src/main.cpp src/lexer.cpp src/symbol_table.cpp src/par
 ./zara_compiler.exe examples/week09_oop.zara --oop
 ./zara_compiler.exe examples/week10_machine_code.zara --asm
 ./zara_compiler.exe examples/week11_errors.zara --diag
+./zara_compiler.exe examples/student_example.zara --run
 g++ -std=c++11 -Iinclude demonstrations/demonstrate_week01_symbol_table.cpp src/lexer.cpp src/symbol_table.cpp src/parser.cpp src/bottomup_parser.cpp src/semantic.cpp src/sdt.cpp src/tac.cpp src/optimizer.cpp -o demo01 && ./demo01
 ```
 
@@ -107,3 +108,6 @@ Per-week details: `docs/week01..week11_*_demonstration.md`.
 - OOP: class-typed declarations (`Dog d = new Dog();`) parse as declarations; semantic member/method resolution walks the inheritance chain and picks overloads by arity/types.
 - Machine code: teaching backend (naive allocation); assembly is emitted text for an x86-64 assembler with `print_int`/`new_object` runtime helpers, not executed in-process.
 - Errors: `--diag` never stops at the first error; syntax recovery resynchronizes at `;`/`}` with a progress guard.
+
+## 9. Extension: Interpreter (`--run`)
+`include/interpreter.h`, `src/interpreter.cpp`: tree-walking interpreter over the AST (scoped envs, recursion, methods with `this` and inheritance dispatch, bounds-checked indexing, loop iteration cap, collected runtime errors). `./zara_compiler.exe examples/student_example.zara --run` prints `20 / Fail / student record`. Demo: `demonstrations/demonstrate_interpreter.cpp`; tests: `tests/test_interpreter.cpp` (PASS). Docs: `docs/interpreter_demonstration.md`.

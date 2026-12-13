@@ -1,0 +1,28 @@
+// Example - student average and grade: classes, functions, loops, conditionals
+class Student {
+    String name;
+    Integer marks;
+    method show() {
+        print("student record");
+    }
+}
+
+function grade(Integer avg) -> String {
+    if (avg >= 50) {
+        return "Pass";
+    } else {
+        return "Fail";
+    }
+}
+
+Integer total = 0;
+for (Integer i = 0; i < 5; i = i + 1) {
+    total = total + i * 10;
+}
+
+Integer avg = total / 5;
+Student s = new Student();
+
+print(avg);
+print(grade(avg));
+print(s.show());

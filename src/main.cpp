@@ -11,6 +11,7 @@
 #include "oop.h"
 #include "codegen.h"
 #include "error_handler.h"
+#include "interpreter.h"
 
 static std::string readFile(const std::string& path){
     std::ifstream in(path);
@@ -19,7 +20,7 @@ static std::string readFile(const std::string& path){
 }
 
 int main(int argc, char* argv[]){
-    if(argc<2){ std::cout<<"Usage: zara_compiler <file.zara> [--sdt|--tac|--opt|--oop|--asm|--diag]\n"; return 1; }
+    if(argc<2){ std::cout<<"Usage: zara_compiler <file.zara> [--sdt|--tac|--opt|--oop|--asm|--diag|--run]\n"; return 1; }
     std::string src=readFile(argv[1]);
     if(argc>2 && std::string(argv[2])=="--diag"){
         ErrorHandler h;
@@ -70,6 +71,15 @@ int main(int argc, char* argv[]){
                 OopCodeGenerator gen;
                 std::cout<<"Object-oriented code:\n";
                 for(auto& line: gen.generate(ast)) std::cout<<"  "<<line<<"\n";
+            } else if(mode=="--run"){
+                Interpreter interp;
+                auto out=interp.run(ast);
+                std::cout<<"Program output:\n";
+                for(auto& line: out) std::cout<<line<<"\n";
+                if(!interp.errors().empty()){
+                    for(auto& e: interp.errors()) std::cout<<"Runtime error: "<<e<<"\n";
+                    return 1;
+                }
             }
         }
     } catch(const std::exception& e){

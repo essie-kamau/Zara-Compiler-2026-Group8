@@ -88,7 +88,7 @@ The project is implemented in the following stages (all complete):
 Requirements: a C++11 compiler (developed with MinGW `g++` on Windows).
 
 ```bash
-g++ -std=c++11 -Iinclude src/main.cpp src/lexer.cpp src/symbol_table.cpp src/parser.cpp src/bottomup_parser.cpp src/semantic.cpp src/sdt.cpp src/tac.cpp src/optimizer.cpp src/oop.cpp src/codegen.cpp src/error_handler.cpp -o zara_compiler.exe
+g++ -std=c++11 -Iinclude src/main.cpp src/lexer.cpp src/symbol_table.cpp src/parser.cpp src/bottomup_parser.cpp src/semantic.cpp src/sdt.cpp src/tac.cpp src/optimizer.cpp src/oop.cpp src/codegen.cpp src/error_handler.cpp src/interpreter.cpp -o zara_compiler.exe
 
 ./zara_compiler.exe examples/week03_topdown.zara                 # Weeks 1-5 pipeline
 ./zara_compiler.exe examples/week06_sdt.zara --sdt               # Week 6
@@ -97,6 +97,7 @@ g++ -std=c++11 -Iinclude src/main.cpp src/lexer.cpp src/symbol_table.cpp src/par
 ./zara_compiler.exe examples/week09_oop.zara --oop               # Week 9
 ./zara_compiler.exe examples/week10_machine_code.zara --asm      # Week 10
 ./zara_compiler.exe examples/week11_errors.zara --diag           # Week 11 (exit code 1)
+./zara_compiler.exe examples/student_example.zara --run          # Extension: execute the program
 ```
 
 Per-week demonstrations are in `demonstrations/` (index: `demonstrations/README.md`),
