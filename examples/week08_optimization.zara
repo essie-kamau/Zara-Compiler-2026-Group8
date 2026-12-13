@@ -1,0 +1,16 @@
+// Example Week 8 - Optimization: constant folding (limit) and
+// loop-invariant code motion (p = a * b does not depend on i)
+Integer a = 2;
+Integer b = 3;
+Integer limit = 2 + 3 * 4;
+Integer i = 0;
+Integer sum = 0;
+
+while (i < 10) {
+    Integer p = a * b;
+    sum = sum + p;
+    i = i + 1;
+}
+
+print(sum);
+print(limit);
