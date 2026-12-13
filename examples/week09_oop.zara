@@ -1,0 +1,28 @@
+// Example Week 9 - Object-oriented code: inheritance, overriding,
+// object creation, field access and (virtual) method calls
+class Animal {
+    String species;
+    Integer age;
+    method speak() {
+        print("...");
+    }
+}
+
+class Dog inherits Animal {
+    String breed;
+    method speak() {
+        print("woof");
+    }
+    method fetch() {
+        print("fetching");
+    }
+}
+
+Animal a = new Animal();
+Dog d = new Dog();
+
+print(d.breed);
+print(d.species);
+print(a.age);
+print(d.speak());
+print(d.fetch());

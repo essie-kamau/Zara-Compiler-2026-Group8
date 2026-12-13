@@ -1,0 +1,25 @@
+// Example Week 10 - Machine code generation: arithmetic, control
+// flow, a function call and object creation lowered to assembly
+class Animal {
+    Integer age;
+    method speak() {
+        print("...");
+    }
+}
+
+function square(Integer x) -> Integer {
+    return x * x;
+}
+
+Integer x = 2 + 3 * 4;
+Integer i = 0;
+
+while (i < 10) {
+    x = x + i;
+    i = i + 1;
+}
+
+Integer s = square(x);
+Animal a = new Animal();
+print(s);
+print(x);
