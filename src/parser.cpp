@@ -32,6 +32,7 @@ NodePtr Parser::parseTopLevel(){
     if(current().type==TokenType::KEYWORD && current().value=="function") return parseFunction();
     if(current().type==TokenType::KEYWORD && current().value=="class") return parseClass();
     if(current().type==TokenType::DATATYPE) return parseVarDecl();
+    if(current().type==TokenType::IDENTIFIER && pos_+1<tokens_.size() && tokens_[pos_+1].type==TokenType::IDENTIFIER) return parseVarDecl();
     return parseStatement();
 }
 NodePtr Parser::parseFunction(){
@@ -67,7 +68,9 @@ NodePtr Parser::parseClass(){
     auto n=makeNode(Node::CLASSDECL); n->name=name; n->hasParentClass=hasParent; n->parentClass=parent; n->body=body; return n;
 }
 NodePtr Parser::parseVarDecl(){
-    std::string dt=expect(TokenType::DATATYPE).value;
+    std::string dt;
+    if(current().type==TokenType::DATATYPE || current().type==TokenType::IDENTIFIER){ dt=current().value; advance(); }
+    else dt=expect(TokenType::DATATYPE).value;
     std::string nm=expect(TokenType::IDENTIFIER).value;
     NodePtr init=nullptr;
     if(current().type==TokenType::ASSIGN){ advance(); init=parseExpr(); }
@@ -88,7 +91,7 @@ NodePtr Parser::parseBlock(){
         if(current().type==TokenType::EOF_TOKEN) throw ParseError("Unexpected EOF in block", current());
         size_t before=pos_;
         try{
-            if(current().type==TokenType::DATATYPE) b->statements.push_back(parseVarDecl());
+            if(current().type==TokenType::DATATYPE || (current().type==TokenType::IDENTIFIER && pos_+1<tokens_.size() && tokens_[pos_+1].type==TokenType::IDENTIFIER)) b->statements.push_back(parseVarDecl());
             else b->statements.push_back(parseStatement());
         } catch(const ParseError& e){ errors_.push_back(e.what()); synchronize(); }
         if(pos_==before && current().type!=TokenType::RBRACE) advance();

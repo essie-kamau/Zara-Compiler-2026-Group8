@@ -8,6 +8,9 @@
 #include "sdt.h"
 #include "tac.h"
 #include "optimizer.h"
+#include "oop.h"
+#include "codegen.h"
+#include "error_handler.h"
 
 static std::string readFile(const std::string& path){
     std::ifstream in(path);
@@ -16,8 +19,14 @@ static std::string readFile(const std::string& path){
 }
 
 int main(int argc, char* argv[]){
-    if(argc<2){ std::cout<<"Usage: zara_compiler <file.zara> [--sdt|--tac|--opt]\n"; return 1; }
+    if(argc<2){ std::cout<<"Usage: zara_compiler <file.zara> [--sdt|--tac|--opt|--oop|--asm|--diag]\n"; return 1; }
     std::string src=readFile(argv[1]);
+    if(argc>2 && std::string(argv[2])=="--diag"){
+        ErrorHandler h;
+        h.collect(src);
+        std::cout<<h.report();
+        return h.hasErrors()? 1 : 0;
+    }
     Lexer lx(src);
     auto toks=lx.tokenize();
     if(!lx.errors().empty()){
@@ -48,12 +57,19 @@ int main(int argc, char* argv[]){
                 SdtGenerator gen;
                 std::cout<<"Syntax-directed translation:\n";
                 for(auto& line: gen.generate(ast)) std::cout<<"  "<<line<<"\n";
-            } else if(mode=="--tac" || mode=="--opt"){
+            } else if(mode=="--tac" || mode=="--opt" || mode=="--asm"){
                 TacGenerator gen;
                 auto tac=gen.generate(ast);
-                if(mode=="--opt"){ Optimizer opt; tac=opt.optimize(tac); std::cout<<"Optimized TAC:\n"; }
-                else std::cout<<"Three-address code:\n";
-                for(auto& t: tac) std::cout<<"  "<<t.toString()<<"\n";
+                if(mode=="--tac"){ std::cout<<"Three-address code:\n"; for(auto& t: tac) std::cout<<"  "<<t.toString()<<"\n"; }
+                else {
+                    Optimizer opt; tac=opt.optimize(tac);
+                    if(mode=="--opt"){ std::cout<<"Optimized TAC:\n"; for(auto& t: tac) std::cout<<"  "<<t.toString()<<"\n"; }
+                    else { MachineCodeGenerator mc; std::cout<<"Machine code:\n"; for(auto& line: mc.generate(tac)) std::cout<<"  "<<line<<"\n"; }
+                }
+            } else if(mode=="--oop"){
+                OopCodeGenerator gen;
+                std::cout<<"Object-oriented code:\n";
+                for(auto& line: gen.generate(ast)) std::cout<<"  "<<line<<"\n";
             }
         }
     } catch(const std::exception& e){

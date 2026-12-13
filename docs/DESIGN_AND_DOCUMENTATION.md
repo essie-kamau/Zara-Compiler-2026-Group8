@@ -59,24 +59,41 @@ Formal TAC quadruples (`TacInstr {op, arg1, arg2, result}`): one operator per in
 ### Week 8 - Code Optimization (`include/optimizer.h`, `src/optimizer.cpp`)
 Constant folding/propagation (invalidated at labels/jumps for loop safety), dead code elimination by backward liveness, and loop-invariant code motion; pipeline fold -> DCE -> LICM -> DCE. Demonstrated by `demonstrations/demonstrate_week08_code_optimization.cpp` with `examples/week08_optimization.zara` (20 -> 18 instructions); also `./zara_compiler.exe examples/week08_optimization.zara --opt`.
 
+### Week 9 - Object-Oriented Code (`include/oop.h`, `src/oop.cpp`)
+Lowers classes to structs with field offsets (base subobject first for inheritance), per-class vtables (overrides keep the parent slot; overloaded methods are name-mangled, e.g. `add__I_I`), virtual method-call annotation, and object creation with vtable/size info. Semantic analysis resolves fields/methods through the inheritance hierarchy and supports class-typed variables (`Dog d = new Dog();`). Demonstrated by `demonstrations/demonstrate_week09_object_oriented_code.cpp` with `examples/week09_oop.zara`; also `./zara_compiler.exe examples/week09_oop.zara --oop`.
+
+### Week 10 - Machine Code Generation (`include/codegen.h`, `src/codegen.cpp`)
+Lowers optimized TAC to x86-64 assembly (Intel syntax): naive register allocation (rax-r9, then stack slots), arithmetic (`add/sub/imul/idiv`), comparisons via `cmp`+conditional jumps, labels/jumps for control flow, argument registers + `call` for functions, `new_object` for object creation, `print_int` for output. Demonstrated by `demonstrations/demonstrate_week10_machine_code_generation.cpp` with `examples/week10_machine_code.zara`; also `./zara_compiler.exe examples/week10_machine_code.zara --asm`.
+
+### Week 11 - Error Handling and Recovery (`include/error_handler.h`, `src/error_handler.cpp`)
+Unified diagnostics across lexical (positioned messages, continue at next line), syntax (panic-mode `synchronize()` recovery with progress guards), and semantic (accumulates all errors) phases; `--diag` mode prints the per-phase report and exits non-zero on errors. Demonstrated by `demonstrations/demonstrate_week11_error_handling_recovery.cpp` with `examples/week11_errors.zara` and the valid `examples/week09_oop.zara`.
+
 ## 4. Build and Run
 
 ```bash
-g++ -std=c++11 -Iinclude src/main.cpp src/lexer.cpp src/symbol_table.cpp src/parser.cpp src/bottomup_parser.cpp src/semantic.cpp src/sdt.cpp src/tac.cpp src/optimizer.cpp -o zara_compiler.exe
+g++ -std=c++11 -Iinclude src/main.cpp src/lexer.cpp src/symbol_table.cpp src/parser.cpp src/bottomup_parser.cpp src/semantic.cpp src/sdt.cpp src/tac.cpp src/optimizer.cpp src/oop.cpp src/codegen.cpp src/error_handler.cpp -o zara_compiler.exe
 ./zara_compiler.exe examples/week03_topdown.zara
 ./zara_compiler.exe examples/week06_sdt.zara --sdt
 ./zara_compiler.exe examples/week07_tac.zara --tac
 ./zara_compiler.exe examples/week08_optimization.zara --opt
+./zara_compiler.exe examples/week09_oop.zara --oop
+./zara_compiler.exe examples/week10_machine_code.zara --asm
+./zara_compiler.exe examples/week11_errors.zara --diag
 g++ -std=c++11 -Iinclude demonstrations/demonstrate_week01_symbol_table.cpp src/lexer.cpp src/symbol_table.cpp src/parser.cpp src/bottomup_parser.cpp src/semantic.cpp src/sdt.cpp src/tac.cpp src/optimizer.cpp -o demo01 && ./demo01
 ```
 
 Windows (MinGW): use `mingw32-make` or compile manually with `g++`.
 
 ## 5. Testing
-Unit tests in `tests/test_week0X_*.cpp` cover valid and invalid programs per week. Weeks 1-8 all pass (`test_week01..test_week08`).
+Unit tests in `tests/test_week0X_*.cpp` cover valid and invalid programs per week. Weeks 1-11 all pass (`test_week01..test_week11`).
 
-## 6. Roadmap
-Weeks 9-11 pending: OOP code generation, machine code generation, error handling/recovery hardening, final video/report.
+## 6. Roadmap / Final Deliverables
+Weeks 1-11 implemented. Remaining submission items owned by the group:
+1. GitHub Repository Link - publish this folder (all five members contributing).
+2. YouTube Video Link - record the <=15 minute group presentation using the per-week demonstrations.
+3. Project Documentation - `README.md` (setup, execution, features).
+4. Technical Report - this document (`docs/DESIGN_AND_DOCUMENTATION.md`) plus per-week docs.
+5. Sample Programs - `examples/week01..week11_*.zara` (including the intentional errors in `examples/week11_errors.zara`).
 
 ## 7. Robustness Improvements (Weeks 1-5)
 - Symbol table: typed values, frame size/offset, function signatures, definite-assignment tracking.
@@ -84,4 +101,9 @@ Weeks 9-11 pending: OOP code generation, machine code generation, error handling
 - Parser: calls/members/indexing/`new`, standalone `while`, panic-mode recovery with collected errors.
 - Bottom-up: comparison precedence + statement-structure validation for conditionals/loops.
 - Semantic: call arity/type checks, inheritance validation, Array/Stack indexing rules, uninitialized-use errors.
-Per-week details: `docs/week01..week08_*_demonstration.md`.
+Per-week details: `docs/week01..week11_*_demonstration.md`.
+
+## 8. Weeks 9-11 Notes
+- OOP: class-typed declarations (`Dog d = new Dog();`) parse as declarations; semantic member/method resolution walks the inheritance chain and picks overloads by arity/types.
+- Machine code: teaching backend (naive allocation); assembly is emitted text for an x86-64 assembler with `print_int`/`new_object` runtime helpers, not executed in-process.
+- Errors: `--diag` never stops at the first error; syntax recovery resynchronizes at `;`/`}` with a progress guard.

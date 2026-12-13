@@ -12,9 +12,12 @@ Each demonstration is a standalone C++ program that reads a real example from `e
 | 6 | `demonstrate_week06_syntax_directed_translation.cpp` | `examples/week06_sdt.zara` | `docs/week06_syntax_directed_translation_demonstration.md` | Syntax-directed translation |
 | 7 | `demonstrate_week07_three_address_code.cpp` | `examples/week07_tac.zara` | `docs/week07_three_address_code_demonstration.md` | Three-address code |
 | 8 | `demonstrate_week08_code_optimization.cpp` | `examples/week08_optimization.zara` | `docs/week08_code_optimization_demonstration.md` | Code optimization |
+| 9 | `demonstrate_week09_object_oriented_code.cpp` | `examples/week09_oop.zara` | `docs/week09_object_oriented_code_demonstration.md` | Object-oriented code |
+| 10 | `demonstrate_week10_machine_code_generation.cpp` | `examples/week10_machine_code.zara` | `docs/week10_machine_code_generation_demonstration.md` | Machine code generation |
+| 11 | `demonstrate_week11_error_handling_recovery.cpp` | `examples/week11_errors.zara`, `examples/week09_oop.zara` | `docs/week11_error_handling_recovery_demonstration.md` | Error handling and recovery |
 
 ## Build (example for Week 1)
 ```bash
-g++ -std=c++11 -Iinclude demonstrations/demonstrate_week01_symbol_table.cpp src/lexer.cpp src/symbol_table.cpp src/parser.cpp src/bottomup_parser.cpp src/semantic.cpp src/sdt.cpp src/tac.cpp src/optimizer.cpp -o demo01 && ./demo01
+g++ -std=c++11 -Iinclude demonstrations/demonstrate_week01_symbol_table.cpp src/lexer.cpp src/symbol_table.cpp src/parser.cpp src/bottomup_parser.cpp src/semantic.cpp src/sdt.cpp src/tac.cpp src/optimizer.cpp src/oop.cpp src/codegen.cpp src/error_handler.cpp -o demo01 && ./demo01
 ```
 Substitute the demonstration file and output name for other weeks. All demonstrations exit with a clear error if the example file cannot be found.
