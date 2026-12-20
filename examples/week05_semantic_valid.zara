@@ -1,0 +1,12 @@
+// Example Week 5 valid - semantic analysis passes
+Integer x = 10;
+Float y = 3.14;
+
+function add(Integer a, Integer b) -> Integer {
+    Integer result = a + b;
+    return result;
+}
+
+class Animal {
+    String species;
+}

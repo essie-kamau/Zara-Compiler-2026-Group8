@@ -1,0 +1,6 @@
+// Example Week 5 invalid - semantic errors expected
+Integer x = 3.14;
+y = 5;
+function f() -> Integer {
+    return 3.14;
+}

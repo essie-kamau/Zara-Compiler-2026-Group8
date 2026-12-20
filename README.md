@@ -67,21 +67,43 @@ This project is undertaken by a group of exactly five students.
 
 ## Project Roadmap
 
-The project will be implemented in the following stages:
+The project is implemented in the following stages (all complete):
 
 | Week | Task | Status |
 |---|---|---|
-| Week 1 | Overview of Compilers and Symbol Table | Not Started |
-| Week 2 | Lexical Analysis | Not Started |
-| Week 3 | Syntax Analysis – Top-Down Parsing | Not Started |
-| Week 4 | Syntax Analysis – Bottom-Up Parsing | Not Started |
-| Week 5 | Semantic Analysis | Not Started |
-| Week 6 | Syntax-Directed Translation | Not Started |
-| Week 7 | Intermediate Representation (Three-Address Code) | Not Started |
-| Week 8 | Code Optimization | Not Started |
-| Week 9 | Object-Oriented Code | Not Started |
-| Week 10 | Machine Code Generation | Not Started |
-| Week 11 | Error Handling and Recovery | Not Started |
+| Week 1 | Overview of Compilers and Symbol Table | Complete |
+| Week 2 | Lexical Analysis | Complete |
+| Week 3 | Syntax Analysis – Top-Down Parsing | Complete |
+| Week 4 | Syntax Analysis – Bottom-Up Parsing | Complete |
+| Week 5 | Semantic Analysis | Complete |
+| Week 6 | Syntax-Directed Translation | Complete |
+| Week 7 | Intermediate Representation (Three-Address Code) | Complete |
+| Week 8 | Code Optimization | Complete |
+| Week 9 | Object-Oriented Code | Complete |
+| Week 10 | Machine Code Generation | Complete |
+| Week 11 | Error Handling and Recovery | Complete |
+
+## Build and Run
+
+Requirements: a C++11 compiler (developed with MinGW `g++` on Windows).
+
+```bash
+g++ -std=c++11 -Iinclude src/main.cpp src/lexer.cpp src/symbol_table.cpp src/parser.cpp src/bottomup_parser.cpp src/semantic.cpp src/sdt.cpp src/tac.cpp src/optimizer.cpp src/oop.cpp src/codegen.cpp src/error_handler.cpp src/interpreter.cpp -o zara_compiler.exe
+
+./zara_compiler.exe examples/week03_topdown.zara                 # Weeks 1-5 pipeline
+./zara_compiler.exe examples/week06_sdt.zara --sdt               # Week 6
+./zara_compiler.exe examples/week07_tac.zara --tac               # Week 7
+./zara_compiler.exe examples/week08_optimization.zara --opt      # Week 8
+./zara_compiler.exe examples/week09_oop.zara --oop               # Week 9
+./zara_compiler.exe examples/week10_machine_code.zara --asm      # Week 10
+./zara_compiler.exe examples/week11_errors.zara --diag           # Week 11 (exit code 1)
+./zara_compiler.exe examples/student_example.zara --run          # Extension: execute the program
+```
+
+Per-week demonstrations are in `demonstrations/` (index: `demonstrations/README.md`),
+per-week documentation in `docs/week01..week11_*_demonstration.md`, unit tests
+`tests/test_week01..test_week11_*.cpp` (all passing), and the technical report is
+`docs/DESIGN_AND_DOCUMENTATION.md`. Sample programs are in `examples/`.
 
 
 

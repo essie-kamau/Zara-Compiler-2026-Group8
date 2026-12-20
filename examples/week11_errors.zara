@@ -1,0 +1,7 @@
+// Example Week 11 - Error handling and recovery.
+// This file intentionally contains one error of each kind; the
+// compiler must recover and report all of them, not stop at the first.
+Integer x = 3.14;
+y = 5;
+Integer z = ;
+String s = "unterminated;
