@@ -67,8 +67,11 @@ std::vector<Token> Lexer::tokenize() {
         int sl = line, sc = col;
         if (c==' '||c=='\t'||c=='\r') { pos++; col++; continue; }
         if (c=='\n') { pos++; line++; col=1; continue; }
-        if (c=='/' && pos+1<n && src_[pos+1]=='/') {
-            while (pos<n && src_[pos]!='\n') pos++;
+        if (c == '/' && pos + 1 < n && src_[pos + 1] == '/') {
+            while (pos < n && src_[pos] != '\n') {
+                pos++;
+                col++;
+            }
             continue;
         }
         if (c=='/' && pos+1<n && src_[pos+1]=='*') {
